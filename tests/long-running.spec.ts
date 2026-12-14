@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Bu senaryolar 10 dakikadan UZUN sürer.
+ * Bu senaryolar 20 dakika sürer.
  * Global timeout (30 sn) her test için test.setTimeout ile aşılır.
  */
 
@@ -35,39 +35,39 @@ async function runForMinutes(page: Page, minutes: number) {
 }
 
 test.describe('Long running scenarios', () => {
-  test('passes after 11 minutes @long', async ({ page }) => {
-    test.setTimeout(15 * MINUTE);
+  test('passes after 20 minutes @long', async ({ page }) => {
+    test.setTimeout(25 * MINUTE);
     await renderCounter(page);
 
-    await runForMinutes(page, 11);
+    await runForMinutes(page, 20);
 
-    await expect(page.locator('#count')).toHaveText('11');
+    await expect(page.locator('#count')).toHaveText('20');
   });
 
-  test('passes after 12 minutes of polling @long', async ({ page }) => {
-    test.setTimeout(15 * MINUTE);
+  test('passes after 20 minutes of polling @long', async ({ page }) => {
+    test.setTimeout(25 * MINUTE);
     await page.setContent(`
       <main>
         <p id="status">Processing...</p>
         <script>
-          // 12 dakika sonra iş tamamlanıyor
+          // 20 dakika sonra iş tamamlanıyor
           setTimeout(() => {
             document.querySelector('#status').textContent = 'Completed';
-          }, 12 * 60 * 1000);
+          }, 20 * 60 * 1000);
         </script>
       </main>
     `);
 
-    await expect(page.locator('#status')).toHaveText('Completed', { timeout: 13 * MINUTE });
+    await expect(page.locator('#status')).toHaveText('Completed', { timeout: 22 * MINUTE });
   });
 
-  test('fails after 11 minutes @long @fail', async ({ page }) => {
-    test.setTimeout(15 * MINUTE);
+  test('fails after 20 minutes @long @fail', async ({ page }) => {
+    test.setTimeout(25 * MINUTE);
     await renderCounter(page);
 
-    await runForMinutes(page, 11);
+    await runForMinutes(page, 20);
 
-    // 11 dakika sonra bilerek yanlış değer bekleniyor
+    // 20 dakika sonra bilerek yanlış değer bekleniyor
     await expect(page.locator('#count')).toHaveText('99');
   });
 });
